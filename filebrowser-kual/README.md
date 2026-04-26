@@ -30,7 +30,7 @@ Then copy both binaries to:
 
 Menu items:
 
-- `Start File Browser (Show URL)`
+- `Start File Browser`
 - `Stop File Browser`
 - `File Browser Status`
 

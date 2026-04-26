@@ -1,6 +1,6 @@
 #!/bin/sh
 
-EXT_DIR=/mnt/us/extensions/filebrowser
+EXT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CFG="$EXT_DIR/bin/config.json"
 PID_FILE="$EXT_DIR/bin/filebrowser.pid"
 
@@ -66,5 +66,5 @@ print_line "Address : $(get_json_string address 0.0.0.0)"
 print_line "Port    : $(get_json_number port 8088)"
 print_line "Root    : $(get_json_string root /mnt/us)"
 print_line "NoAuth  : $(get_json_bool noauth true)"
-print_line "DB      : $(get_json_string database /mnt/us/extensions/filebrowser/bin/filebrowser.db)"
+print_line "DB      : $(get_json_string database "$EXT_DIR/bin/filebrowser.db")"
 print_line "URL     : http://$(get_ip_addr):$(get_json_number port 8088)"

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-EXT_DIR=/mnt/us/extensions/filebrowser
+EXT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CFG="$EXT_DIR/bin/config.json"
 PID_FILE="$EXT_DIR/bin/filebrowser.pid"
 

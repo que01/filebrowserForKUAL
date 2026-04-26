@@ -5,7 +5,7 @@
       "priority": 1,
       "items": [
         {
-          "name": "Start File Browser (Show URL)",
+          "name": "Start File Browser",
           "priority": 1,
           "action": "bin/start.sh",
           "exitmenu": false
