@@ -2,7 +2,21 @@
 
 This folder provides a KUAL extension layout for `filebrowser`.
 
-## 1) Build Kindle binaries
+## 1) Build + Package (recommended)
+
+From the `filebrowser` project root:
+
+```bash
+./scripts/package-kual.sh
+```
+
+This fixed workflow always:
+
+- clears `dist/`
+- rebuilds both Kindle binaries
+- creates `dist/filebrowser-kual-package.zip`
+
+## 2) Build Kindle binaries only
 
 From the `filebrowser` project root:
 
@@ -15,7 +29,7 @@ Build outputs:
 - `dist/filebrowser-kindle-hf` (armhf, GOARM=7)
 - `dist/filebrowser-kindle-sf` (armel, GOARM=6)
 
-## 2) Copy files to Kindle
+## 3) Copy files to Kindle
 
 Copy all files under this `filebrowser-kual/` folder to:
 
@@ -26,7 +40,7 @@ Then copy both binaries to:
 - `/mnt/us/extensions/filebrowser/bin/filebrowser-kindle-hf`
 - `/mnt/us/extensions/filebrowser/bin/filebrowser-kindle-sf`
 
-## 3) Use in KUAL
+## 4) Use in KUAL
 
 Menu items:
 
