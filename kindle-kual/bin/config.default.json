@@ -1,0 +1,9 @@
+{
+  "address": "0.0.0.0",
+  "port": 8088,
+  "root": "/mnt/us",
+  "database": "/mnt/us/extensions/filebrowser/bin/filebrowser.db",
+  "noauth": true,
+  "username": "admin",
+  "password_hash": ""
+}
