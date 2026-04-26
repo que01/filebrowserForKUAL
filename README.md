@@ -1,32 +1,77 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/filebrowser/filebrowser/master/branding/banner.png" width="550"/>
-</p>
+# File Browser for Kindle (KUAL Fork)
 
-[![Build](https://github.com/filebrowser/filebrowser/actions/workflows/ci.yaml/badge.svg)](https://github.com/filebrowser/filebrowser/actions/workflows/ci.yaml)
-[![Go Report Card](https://goreportcard.com/badge/github.com/filebrowser/filebrowser/v2)](https://goreportcard.com/report/github.com/filebrowser/filebrowser/v2)
-[![Version](https://img.shields.io/github/release/filebrowser/filebrowser.svg)](https://github.com/filebrowser/filebrowser/releases/latest)
+This repository is a Kindle-focused fork of `filebrowser` with:
 
-File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview and edit your files. It is a **create-your-own-cloud**-kind of software where you can just install it on your server, direct it to a path and access your files through a nice web interface.
+- Kindle ARM builds (`hf` and `sf`)
+- KUAL extension layout (`filebrowser-kual/`)
+- one-command packaging flow (`scripts/package-kual.sh`)
 
-## Documentation
+## Quick Start
 
-Documentation on how to install, configure, and contribute to this project is hosted at [filebrowser.org](https://filebrowser.org).
+Build and package in one step:
 
-## Project Status
+```bash
+./scripts/package-kual.sh
+```
 
-This project is a finished product which fulfills its goal: be a single binary web File Browser which can be run by anyone anywhere. That means that File Browser is currently on **maintenance-only** mode. Therefore, please note the following:
+This fixed workflow always:
 
-- It can take a while until someone gets back to you. Please be patient.
-- [Issues](https://github.com/filebrowser/filebrowser/issues) are meant to track bugs. Unrelated issues will be converted into [discussions](https://github.com/filebrowser/filebrowser/discussions).
-- The priority is triaging issues, addressing security issues and reviewing pull requests meant to solve bugs.
-- No new features are planned. Pull requests for new features are not guaranteed to be reviewed.
+- clears `dist/`
+- rebuilds both Kindle binaries
+- recreates `dist/filebrowser-kual-package.zip`
 
-Please read [@hacdias' personal reflection](https://hacdias.com/2026/03/11/filebrowser/) on the project status.
+## Output Artifacts
 
-## Contributing
+- `dist/filebrowser-kindle-hf`
+- `dist/filebrowser-kindle-sf`
+- `dist/filebrowser-kual-package.zip`
 
-Contributions are always welcome. To start contributing to this project, read our [guidelines](CONTRIBUTING.md) first.
+## Kindle Install
+
+Unzip `dist/filebrowser-kual-package.zip` and copy `filebrowser-kual/` to:
+
+- `/mnt/us/extensions/filebrowser/`
+
+Then start from KUAL:
+
+- `Start File Browser`
+- `Stop File Browser`
+- `File Browser Status`
+
+Default URL:
+
+- `http://<kindle-ip>:8088`
+
+## Upstream Sync Strategy
+
+Recommended remotes:
+
+- `upstream` -> `https://github.com/filebrowser/filebrowser`
+- `origin` -> your fork
+
+Sync flow:
+
+```bash
+git fetch upstream
+git checkout master
+git merge --ff-only upstream/master
+git checkout main
+git rebase master
+git push --force-with-lease origin main
+```
+
+## Notes
+
+- Kindle quick setup default user home base path is set to `/mnt/us`.
+- KUAL scripts are path-agnostic and resolve extension root from script location.
+
+## Upstream Project
+
+Original project:
+
+- https://github.com/filebrowser/filebrowser
+- https://filebrowser.org
 
 ## License
 
-[Apache License 2.0](LICENSE) © File Browser Contributors
+Same as upstream: [Apache License 2.0](LICENSE).
