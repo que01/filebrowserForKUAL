@@ -399,7 +399,8 @@ func quickSetup(v *viper.Viper, s *storage.Storage) error {
 		HideLoginButton:       true,
 		CreateUserDir:         false,
 		MinimumPasswordLength: settings.DefaultMinimumPasswordLength,
-		UserHomeBasePath:      settings.DefaultUsersHomeBasePath,
+		// Kindle build uses /mnt/us as the storage root by default.
+		UserHomeBasePath:      "/mnt/us",
 		Defaults: settings.UserDefaults{
 			Scope:                 ".",
 			Locale:                "en",
