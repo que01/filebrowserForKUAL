@@ -35,12 +35,12 @@ build/
 /frontend/dist/*
 !/frontend/dist/.gitkeep
 
-# Keep Kindle KUAL scripts/config tracked, but ignore built binaries.
-!kindle-kual/
-!kindle-kual/bin/
-!kindle-kual/bin/*.sh
-!kindle-kual/bin/config*.json
-kindle-kual/bin/filebrowser-kindle-*
+# Keep File Browser KUAL scripts/config tracked, but ignore built binaries.
+!filebrowser-kual/
+!filebrowser-kual/bin/
+!filebrowser-kual/bin/*.sh
+!filebrowser-kual/bin/config*.json
+filebrowser-kual/bin/filebrowser-kindle-*
 
 default.nix
 Dockerfile.dev

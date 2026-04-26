@@ -34,6 +34,26 @@ get_json_bool() {
     [ -n "$val" ] && echo "$val" || echo "$default"
 }
 
+get_ip_addr() {
+    ip_addr=""
+    if command -v ip >/dev/null 2>&1; then
+        ip_addr=$(ip -4 addr show scope global 2>/dev/null | awk '/inet / {sub(/\/.*/, "", $2); print $2; exit}')
+    fi
+    if [ -z "$ip_addr" ] && command -v ifconfig >/dev/null 2>&1; then
+        ip_addr=$(ifconfig 2>/dev/null | awk '/inet addr:/ {gsub("addr:", "", $2); if ($2 !~ /^127\./) {print $2; exit}} /inet / {if ($2 !~ /^127\./) {print $2; exit}}')
+    fi
+    if [ -z "$ip_addr" ]; then
+        ip_addr=$(hostname -i 2>/dev/null | awk '{print $1}')
+    fi
+    [ -n "$ip_addr" ] && echo "$ip_addr" || echo "kindle-ip"
+}
+
+R=35
+print_line() {
+    /usr/sbin/eips 1 "$R" "$1"
+    R=$((R + 1))
+}
+
 if [ -e /lib/ld-linux-armhf.so.3 ]; then
     BIN="$BIN_HF"
 else
@@ -74,4 +94,13 @@ else
 fi
 
 echo $! > "$PID_FILE"
-/usr/sbin/eips 1 35 "File Browser started (PID: $!)"
+IP_ADDR=$(get_ip_addr)
+URL="http://${IP_ADDR}:${PORT}"
+print_line "File Browser started"
+print_line "PID : $!"
+print_line "URL : $URL"
+if [ "$NOAUTH" = "true" ]; then
+    print_line "Auth: disabled (noauth=true)"
+else
+    print_line "User: $USER"
+fi

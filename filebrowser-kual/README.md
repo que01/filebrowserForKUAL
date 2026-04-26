@@ -17,7 +17,7 @@ Build outputs:
 
 ## 2) Copy files to Kindle
 
-Copy all files under this `kindle-kual/` folder to:
+Copy all files under this `filebrowser-kual/` folder to:
 
 - `/mnt/us/extensions/filebrowser/`
 
@@ -30,7 +30,7 @@ Then copy both binaries to:
 
 Menu items:
 
-- `Start File Browser`
+- `Start File Browser (Show URL)`
 - `Stop File Browser`
 - `File Browser Status`
 
